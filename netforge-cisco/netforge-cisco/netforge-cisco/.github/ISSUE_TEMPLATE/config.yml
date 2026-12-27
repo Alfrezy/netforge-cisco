@@ -1,0 +1,5 @@
+﻿blank_issues_enabled: false
+contact_links:
+  - name: Ver README de netforge-cisco
+    url: https://github.com/Alfrezy/netforge-cisco
+    about: Revisa la arquitectura 100% local, estructura y reglas de Git antes de abrir un issue.
