@@ -1,0 +1,41 @@
+﻿name: "Nueva Plantilla o Regla"
+description: "Agrega un comando Cisco, modelo de interfaz o regla de conflicto en rojo."
+title: "[PLANTILLA] "
+labels: ["mejora", "plantillas"]
+body:
+  - type: dropdown
+    id: dispositivo
+    attributes:
+      label: "Tipo de dispositivo"
+      options:
+        - "Router"
+        - "Switch Capa 2"
+        - "Switch Capa 3"
+        - "Monitoreo"
+        - "Otro"
+    validations:
+      required: true
+
+  - type: input
+    id: interfaz
+    attributes:
+      label: "Interfaz / familia afectada"
+      placeholder: "Ej: GigabitEthernet, Port-channel, VTY, SVI"
+
+  - type: checkboxes
+    id: checklist_plantilla
+    attributes:
+      label: "Checklist de integracion"
+      options:
+        - label: "Normalizar nombre (slug) y JSON en data/catalog/"
+        - label: "Definir campos obligatorios y formato (IP, mascara, VLAN, etc.)"
+        - label: "Agregar regla en conflicts.json si choca con otra funcion"
+        - label: "Probar vista previa y descarga .txt"
+
+  - type: textarea
+    id: detalle
+    attributes:
+      label: "Extracto de plantilla o notas"
+      placeholder: "Pega aqui el bloque de comandos base o referencia..."
+    validations:
+      required: true

@@ -1,0 +1,64 @@
+﻿name: "Tarea de Red"
+description: "Registra lo que ya se logro, lo que se busca hacer y dale cheque a cada paso."
+title: "[RED] "
+labels: ["pendiente"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### Registro de tarea — NetConfig Local Studio
+        Usa los cheques y llena los cuadros de abajo para que todo el equipo vea el avance real.
+
+  - type: dropdown
+    id: modulo
+    attributes:
+      label: "Modulo / Seccion"
+      options:
+        - "Router"
+        - "Switch"
+        - "ACLs (in/out)"
+        - "Reglas de conflicto (CDP/LLDP/STP)"
+        - "Monitoreo (SNMP/Syslog/NetFlow)"
+        - "SSH en lote y Backup"
+        - "Topologia Mermaid"
+        - "Interfaz (HTML/CSS/ASCII)"
+        - "Docker / Repo / Docs"
+    validations:
+      required: true
+
+  - type: textarea
+    id: logrado
+    attributes:
+      label: "Lo que ya se logro"
+      description: "Describe brevemente que ya funciona o quedo listo."
+      placeholder: "Ej: Se creo la estructura base en PowerShell y se subio el primer commit."
+    validations:
+      required: true
+
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: "Lo que se busca hacer"
+      description: "Objetivo concreto de este issue."
+      placeholder: "Ej: Validar que el boton de descarga .txt se bloquee cuando CDP y LLDP chocan."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist_avance
+    attributes:
+      label: "Checklist de avance (dale cheque)"
+      options:
+        - label: "Revisar plantilla base en Plantillas-Cisco y normalizar variables"
+        - label: "Crear o ajustar tarjetas horizontales y boton de reinicio"
+        - label: "Validar campos obligatorios en rojo y bloqueo de descarga .txt"
+        - label: "Verificar reglas de conflicto (CDP/LLDP, STP, deny any implícito)"
+        - label: "Probar en laboratorio virtual (Packet Tracer / GNS3 / EVE-NG)"
+        - label: "Confirmar que NO se subieron IPs sensibles ni credenciales a Git"
+
+  - type: textarea
+    id: notas
+    attributes:
+      label: "Notas, comandos o contexto extra"
+      description: "Pega aqui comandos Cisco, acuerdos con tus amigos o pendientes."
+      placeholder: "Escribe aqui los detalles..."
